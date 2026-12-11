@@ -98,7 +98,7 @@ export default function RootLayout({
   };
 
   return (
-    <html lang="en" className={`${dmSans.variable} ${dmMono.variable} ${bricolage.variable} ${caveat.variable}`}>
+    <html lang="en" className={`${dmSans.variable} ${dmMono.variable} ${bricolage.variable} ${caveat.variable}`} suppressHydrationWarning>
       <head>
         <script
           type="application/ld+json"
