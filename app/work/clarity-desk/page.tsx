@@ -3,19 +3,16 @@ import Image from "next/image";
 import Link from "next/link";
 import { Header } from "@/components/Header";
 import { ContactSection } from "@/components/ContactSection";
-import { projects, siteConfig } from "@/lib/data";
+import { clarityTodayShot, projects, siteConfig } from "@/lib/data";
 
 // Facts here come from the project data, the live app and the GitHub repo. Don't invent numbers or users.
 const project = projects.find((p) => p.id === "clarity-desk");
 const liveUrl = project?.link ?? "https://claritydesk.web.app";
 const repoUrl = project?.repo ?? "https://github.com/SanghpalBhakte/Clarity-Desk";
 
-// Put a short muted clip in /public/projects and set this, e.g. "/projects/clarity-desk-demo.mp4".
-const demoSrc = "";
-
 const title = "Clarity Desk case study";
 const description =
-  "How I planned and tested Clarity Desk, a mobile-first PWA that keeps a college week in one place for Indian students.";
+  "Why Clarity Desk lets one student scan the class timetable and send it to classmates as a link, and what else the app does.";
 
 export const metadata: Metadata = {
   title: `${title} | ${siteConfig.name}`,
@@ -30,29 +27,36 @@ export const metadata: Metadata = {
   },
 };
 
+// Real screens from the app, captured with made-up sample data (no real students, no live link).
+const steps = [
+  {
+    src: "/projects/clarity-desk/review.webp",
+    alt: "Scan review on a phone: the timetable read from the photo, filtered for lab group A2, with each class marked Ready and a Confirm & Save button",
+    caption: "2. The student who scanned it checks every class against the photo, then saves.",
+  },
+  {
+    src: "/projects/clarity-desk/send.webp",
+    alt: "A Send to your class sheet: classmates open the link and check the classes before saving; your attendance and name are not in it",
+    caption: "3. They send it to the class. The link carries the timetable only: no name, no attendance.",
+  },
+  {
+    src: "/projects/clarity-desk/classmate.webp",
+    alt: "A classmate's phone showing Your class timetable, shared by a classmate, filtered for lab group C2, with nothing saved until Save",
+    caption: "4. A classmate opens it, picks their lab group and checks the classes. Nothing is saved until they press Save.",
+  },
+];
+
 const features = [
-  "Today page with timetable, tasks and attendance",
-  "Subject Hubs, Tasks & Deadlines and a Calendar",
-  "Study Vault for links and files you saved",
-  "Daily Briefing: your day in one read",
-  "Ask Desk, which answers from your own schedule and tasks",
-  "Deadline import from pasted text or WhatsApp",
-  "Reminders",
-  "Attendance (built for my university only)",
-  "Works offline, with optional Firebase sync",
+  "Today: what’s on now, what’s next and what’s due, with one tap to mark each class",
+  "Tasks and deadlines, including deadlines pulled from a pasted or shared WhatsApp message. You check what it found before anything is saved",
+  "Attendance: mark each class, and start from your college’s official figures by typing them in or scanning a photo of them. The photo reading is tested on sample screenshots laid out like an ERP attendance table",
+  "Quick check: fast answers about your own classes, tasks and attendance, like what’s next or whether you can skip",
+  "Works offline and installs on your phone. Logging in to sync is optional",
 ];
 
-const myWork = [
-  "I decided what the first release should include: timetable, tasks, planner, reminders and attendance.",
-  "I pushed the study timer and analytics back to a later version so the first one stayed small.",
-  "I decided that importing deadlines from WhatsApp must not store anyone’s chat data. You paste or share a message, check the tasks it finds, and confirm before anything is saved.",
-  "I reviewed and tested what the AI tools wrote. The repo has over 1,100 commits and automated Playwright tests.",
-];
-
-const improvements = [
-  "Keep learning from the students who have started using it, and change the app based on what they say.",
-  "Make attendance work for more colleges. It is built for my university only.",
-  "Add the study timer and analytics I pushed back.",
+const nextSteps = [
+  "Add the study timer and analytics I left out of the first version.",
+  "Test the attendance photo reading on more colleges’ ERP screens.",
 ];
 
 export default function ClarityDeskCaseStudy() {
@@ -64,56 +68,130 @@ export default function ClarityDeskCaseStudy() {
           <span aria-hidden="true">←</span> All work
         </Link>
 
-        <section className="case-hero section-rule" aria-labelledby="case-title">
-          <p className="eyebrow">Case study · Personal project</p>
-          <h1 id="case-title">Clarity Desk</h1>
-          <p className="case-lede">
-            A mobile-first app for Indian college students that keeps timetable, tasks and attendance in one place.
-          </p>
-          <dl className="case-facts">
-            <div>
-              <dt>My role</dt>
-              <dd>Product decisions &amp; testing</dd>
+        <section className="case-hero case-hero-split section-rule" aria-labelledby="case-title">
+          <div className="case-hero-copy">
+            <p className="eyebrow">Case study · Personal project</p>
+            <h1 id="case-title">Clarity Desk</h1>
+            <p className="case-lede">
+              A phone app for Indian college students that keeps today&rsquo;s classes, deadlines and attendance in one
+              place. The decision that shaped it: one student scans the class timetable, and everyone else opens a link.
+            </p>
+            <dl className="case-facts">
+              <div>
+                <dt>My role</dt>
+                <dd>Product, design &amp; testing</dd>
+              </div>
+              <div>
+                <dt>Built with</dt>
+                <dd>JavaScript, Firebase</dd>
+              </div>
+              <div>
+                <dt>Type</dt>
+                <dd>Installable web app (PWA)</dd>
+              </div>
+              <div>
+                <dt>Status</dt>
+                <dd>In development, active testing</dd>
+              </div>
+            </dl>
+            <div className="case-actions">
+              <a className="case-cta" href={liveUrl} target="_blank" rel="noreferrer">
+                Open the app <span aria-hidden="true">↗</span>
+              </a>
+              <a className="case-text-link" href={repoUrl} target="_blank" rel="noreferrer">
+                Code on GitHub <span aria-hidden="true">↗</span>
+              </a>
             </div>
-            <div>
-              <dt>Built with</dt>
-              <dd>AI coding tools</dd>
-            </div>
-            <div>
-              <dt>Type</dt>
-              <dd>Installable web app (PWA)</dd>
-            </div>
-            <div>
-              <dt>Status</dt>
-              <dd>In development, active testing</dd>
-            </div>
-          </dl>
-          <a className="case-cta" href={liveUrl} target="_blank" rel="noreferrer">
-            Open the app <span aria-hidden="true">↗</span>
-          </a>
-          <a className="project-shot case-shot" href={liveUrl} target="_blank" rel="noreferrer" tabIndex={-1}>
+          </div>
+          <figure className="case-phone">
             <Image
-              src="/projects/clarity-desk.webp"
-              alt="Clarity Desk’s Today page showing timetable, tasks and attendance"
-              width={1280}
-              height={800}
-              sizes="(max-width: 900px) 90vw, 860px"
+              src={clarityTodayShot.src}
+              alt="Clarity Desk’s Today screen on a phone, with sample data: Data Structure in class now with 40 minutes left, the rest of the day’s classes, and an assignment due today"
+              width={clarityTodayShot.width}
+              height={clarityTodayShot.height}
+              sizes="280px"
               priority
             />
-          </a>
-          {demoSrc && (
-            <video className="case-demo" src={demoSrc} autoPlay muted loop playsInline preload="metadata" aria-label="Short demo of Clarity Desk" />
-          )}
+            <figcaption>Today, with sample data</figcaption>
+          </figure>
+        </section>
+
+        <section className="case-section section-rule" aria-labelledby="case-problem">
+          <p className="eyebrow">01 / The problem</p>
+          <div>
+            <h2 id="case-problem">My week was in a photo and a chat.</h2>
+            <p>
+              Our timetable came as a photo in the class WhatsApp group. Deadlines were buried in the same
+              chat, between everything else. When the college ERP was offline, I couldn&rsquo;t check my
+              attendance either. Planning one day meant jumping between WhatsApp, the ERP and a task app.
+            </p>
+            <p>
+              I wanted to open one app and see today&rsquo;s classes, what&rsquo;s due, and how my attendance
+              would change if I missed a class. I found similar apps only after I started. This is the one I
+              wanted for my own college week.
+            </p>
+          </div>
+        </section>
+
+        <section className="case-section section-rule" aria-labelledby="case-decision">
+          <p className="eyebrow">02 / The decision</p>
+          <div>
+            <h2 id="case-decision">One scan for the whole class.</h2>
+            <p>
+              Everyone in a class has the same timetable, so every student scanning the same photo is wasted
+              effort, and every scan is another chance for a mistake. So one student scans it and checks it,
+              then sends the class a link.
+            </p>
+            <p>
+              Labs are the catch: each lab group has its own lab sessions. So the link holds every group&rsquo;s
+              labs, and each classmate picks their own lab group and checks the classes before saving.
+            </p>
+            <figure className="case-photo">
+              <Image
+                src="/projects/clarity-desk/photo.webp"
+                alt="Photo of a printed college timetable grid: days down the side, periods across the top, with lab sessions for different groups like A2, B2 and C2 in the same cell"
+                width={1200}
+                height={477}
+                sizes="(max-width: 900px) 90vw, 600px"
+              />
+              <figcaption>1. The timetable as it arrives: a photo, with several lab groups in one cell.</figcaption>
+            </figure>
+            {/* Step 1 is the photo above, so the list starts at 2 to match the printed numbers. */}
+            <ol className="case-steps" start={2}>
+              {steps.map((step) => (
+                <li key={step.src}>
+                  <figure>
+                    <Image src={step.src} alt={step.alt} width={780} height={1688} sizes="(max-width: 560px) 70vw, 200px" />
+                    <figcaption>{step.caption}</figcaption>
+                  </figure>
+                </li>
+              ))}
+            </ol>
+            <figure className="case-video">
+              {/* Click to play: no autoplay, no sound. The stills above tell the same story without it. */}
+              <video
+                controls
+                muted
+                playsInline
+                preload="none"
+                poster="/projects/clarity-desk/share-flow-poster.webp"
+                width={390}
+                height={844}
+                aria-label="20-second screen recording: Riya checks a scanned timetable and sends it to her class; Asha opens the link on her own phone, picks lab group C2 and saves"
+              >
+                <source src="/projects/clarity-desk/share-flow.mp4" type="video/mp4" />
+              </video>
+              <figcaption>
+                The whole flow in 20 seconds. Real app, sample data; the labels were added for this video.
+              </figcaption>
+            </figure>
+          </div>
         </section>
 
         <section className="case-section section-rule" aria-labelledby="case-what">
-          <p className="eyebrow">01 / What it is</p>
+          <p className="eyebrow">03 / What else it does</p>
           <div>
-            <h2 id="case-what">One place for a college week.</h2>
-            <p>
-              Clarity Desk is a progressive web app (PWA) for Indian college students. You can install it on
-              your phone and use it like an app. It has:
-            </p>
+            <h2 id="case-what">The rest of a college week.</h2>
             <ul className="case-list">
               {features.map((f) => (
                 <li key={f}>{f}</li>
@@ -122,88 +200,29 @@ export default function ClarityDeskCaseStudy() {
           </div>
         </section>
 
-        <section className="case-section section-rule" aria-labelledby="case-problem">
-          <p className="eyebrow">02 / The problem</p>
+        <section className="case-section section-rule" aria-labelledby="case-built">
+          <p className="eyebrow">04 / How I built it</p>
           <div>
-            <h2 id="case-problem">Too many apps for one week.</h2>
+            <h2 id="case-built">Who did what.</h2>
             <p>
-              My college ERP sometimes goes offline, so I couldn&rsquo;t check my attendance. The daily
-              timetable and college updates came in WhatsApp. My tasks were somewhere else and my subject
-              notes were spread across Google Drive.
+              I built the early version. I now use AI tools to help with the code, and I decide what to
+              change and test the result.
+            </p>
+            <p>
+              It&rsquo;s plain JavaScript with Firebase for optional sync, and a service worker so it installs
+              and works offline. Playwright tests check the main flows, including the timetable link.
             </p>
           </div>
         </section>
 
-        <section className="case-section section-rule" aria-labelledby="case-why">
-          <p className="eyebrow">03 / Why I made it</p>
+        <section className="case-section section-rule" aria-labelledby="case-next">
+          <p className="eyebrow">05 / What&rsquo;s next</p>
           <div>
-            <h2 id="case-why">Why I started building it.</h2>
-            <p>
-              I started it to fix my own problem: switching between the ERP, WhatsApp, a task app and Drive
-              just to plan one day. I wanted to open one place and see today&rsquo;s classes, today&rsquo;s
-              tasks and my attendance, and to see how my attendance changes if I attend or miss a class.
-            </p>
-            <p>
-              I found similar apps only after I had the idea. I&rsquo;m not saying Clarity Desk is better
-              than them. It is the tool I wanted for my own college week.
-            </p>
-          </div>
-        </section>
-
-        <section className="case-section section-rule" aria-labelledby="case-did">
-          <p className="eyebrow">04 / What I did</p>
-          <div>
-            <h2 id="case-did">What I decided and tested.</h2>
+            <h2 id="case-next">What I would do next.</h2>
             <ul className="case-list">
-              {myWork.map((w) => (
-                <li key={w}>{w}</li>
+              {nextSteps.map((step) => (
+                <li key={step}>{step}</li>
               ))}
-            </ul>
-          </div>
-        </section>
-
-        <section className="case-section section-rule" aria-labelledby="case-claude">
-          <p className="eyebrow">05 / What AI tools did</p>
-          <div>
-            <h2 id="case-claude">AI tools wrote most of the code.</h2>
-            <p>
-              I did not write most of the code myself. AI coding tools did. I told them what to build, then
-              reviewed and tested the result.
-            </p>
-          </div>
-        </section>
-
-        <section className="case-section section-rule" aria-labelledby="case-tools">
-          <p className="eyebrow">06 / Tools</p>
-          <div>
-            <h2 id="case-tools">What it is made with.</h2>
-            <p>Vanilla JavaScript, Firebase and PWA features (a service worker and a web manifest, so it installs on a phone). Playwright for automated tests. Code written with AI coding tools.</p>
-          </div>
-        </section>
-
-        <section className="case-section section-rule" aria-labelledby="case-improve">
-          <p className="eyebrow">07 / What I would improve</p>
-          <div>
-            <h2 id="case-improve">What I would do next.</h2>
-            <ul className="case-list">
-              {improvements.map((i) => (
-                <li key={i}>{i}</li>
-              ))}
-            </ul>
-          </div>
-        </section>
-
-        <section className="case-section section-rule" aria-labelledby="case-links">
-          <p className="eyebrow">08 / Links</p>
-          <div>
-            <h2 id="case-links">See it yourself.</h2>
-            <ul className="case-list">
-              <li>
-                <a href={liveUrl} target="_blank" rel="noreferrer">Live app</a>
-              </li>
-              <li>
-                <a href={repoUrl} target="_blank" rel="noreferrer">Code on GitHub</a>
-              </li>
             </ul>
           </div>
         </section>

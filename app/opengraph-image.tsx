@@ -1,7 +1,6 @@
 import { ImageResponse } from "next/og";
 import { siteConfig } from "@/lib/data";
 
-export const runtime = "edge";
 export const alt = siteConfig.title;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
@@ -61,7 +60,7 @@ export default async function OpengraphImage() {
                 key={i}
                 style={{
                   marginRight: 20,
-                  ...(word === "boring"
+                  ...(word === "college"
                     ? {
                         padding: "0 6px",
                         backgroundImage: `linear-gradient(180deg, transparent 58%, ${highlight} 58%)`,

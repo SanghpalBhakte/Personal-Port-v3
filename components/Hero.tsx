@@ -1,6 +1,7 @@
 import React from "react";
+import Image from "next/image";
 import Link from "next/link";
-import { siteConfig } from "@/lib/data";
+import { clarityTodayShot, siteConfig } from "@/lib/data";
 import { LocalClock } from "./LocalClock";
 
 export const Hero: React.FC = () => {
@@ -18,49 +19,38 @@ export const Hero: React.FC = () => {
       </div>
       
       <h1 id="hero-title">
-        I build the <span className="hl">boring</span><br />
-        systems that make<br />
-        everything else <em>work.</em>
+        I build tools for<br />
+        everyday <span className="hl">college</span> life.
       </h1>
 
       <div className="hero-foot">
         <div className="hero-bio-block">
           <p>{siteConfig.bio}</p>
-          <Link className="arrow-link" href="#work">
-            <span>See what I’m working on</span>
-            <span className="arrow-glyph" aria-hidden="true">↓</span>
-          </Link>
+          <div className="hero-links">
+            <Link className="arrow-link primary" href="/work/clarity-desk">
+              <span>See Clarity Desk</span>
+              <span className="arrow-glyph" aria-hidden="true">→</span>
+            </Link>
+            <Link className="arrow-link" href="#work">
+              <span>See all work</span>
+              <span className="arrow-glyph" aria-hidden="true">↓</span>
+            </Link>
+          </div>
         </div>
       </div>
 
-      <div className="identity-strip">
-        <div className="loop-chips">
-          <span className="loop-label">My process</span>
-          <span className="chip marked">Research</span>
-          <span className="loop-step">
-            <span aria-hidden="true">&rarr;</span>
-            <span className="chip">Design</span>
-          </span>
-          <span className="loop-step">
-            <span aria-hidden="true">&rarr;</span>
-            <span className="chip">Build</span>
-          </span>
-          <span className="loop-step">
-            <span aria-hidden="true">&rarr;</span>
-            <span className="chip">Test</span>
-          </span>
-          <span className="loop-step">
-            <span aria-hidden="true">&rarr;</span>
-            <span className="chip marked">Improve</span>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-              <path d="M4 12a8 8 0 0 1 14-5.3" />
-              <path d="M20 4v4h-4" />
-              <path d="M20 12a8 8 0 0 1-14 5.3" />
-              <path d="M4 20v-4h4" />
-            </svg>
-          </span>
-        </div>
-      </div>
+      {/* The real Today screen, so the work shows before anyone scrolls. After the intro in the DOM, so mobile reads text first. */}
+      <Link href="/work/clarity-desk" className="hero-phone" tabIndex={-1} aria-hidden="true">
+        <Image
+          src={clarityTodayShot.src}
+          alt=""
+          width={clarityTodayShot.width}
+          height={clarityTodayShot.height}
+          sizes="(max-width: 900px) 220px, 240px"
+          priority
+        />
+        <span className="shot-caption">Clarity Desk · sample data</span>
+      </Link>
     </section>
   );
 };

@@ -12,7 +12,7 @@ const liveUrl = project?.link ?? "https://sih-ai-scheme-matcher-v2.vercel.app/";
 
 const title = "Scheme Setu case study";
 const description =
-  "How we built Scheme Setu for Smart India Hackathon (SIH26092), a web app that helps first-time and marginalised entrepreneurs find government schemes they qualify for.";
+  "How we built Scheme Setu for Smart India Hackathon (SIH26092), a web app that helps first-time and marginalised entrepreneurs find government schemes they may qualify for.";
 
 export const metadata: Metadata = {
   title: `${title} | ${siteConfig.name}`,
@@ -77,7 +77,7 @@ export default function SchemeSetuCaseStudy() {
           <h1 id="case-title">Scheme Setu</h1>
           <p className="case-lede">
             A web app that helps first-time and marginalised entrepreneurs find government schemes they
-            qualify for, and shows them why.
+            may qualify for, and shows them why.
           </p>
           <dl className="case-facts">
             <div>
@@ -103,12 +103,13 @@ export default function SchemeSetuCaseStudy() {
           <a className="project-shot case-shot" href={liveUrl} target="_blank" rel="noreferrer" tabIndex={-1}>
             <Image
               src="/projects/scheme-setu.webp"
-              alt="Scheme Setu’s home page"
+              alt="Scheme Setu’s results for a demo profile: a note that these are rule-based recommendations, not an official decision, then three matched schemes, each with the reasons it matched, such as targeting SC entrepreneurs or fitting the business stage"
               width={1280}
               height={800}
               sizes="(max-width: 900px) 90vw, 860px"
               priority
             />
+            <span className="shot-caption">Results for one of the app’s built-in demo profiles</span>
           </a>
         </section>
 

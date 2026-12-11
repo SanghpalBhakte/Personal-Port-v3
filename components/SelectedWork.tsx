@@ -35,7 +35,16 @@ const marks: Record<string, React.ReactNode> = {
   ),
 };
 
+// Default size for a desktop screenshot when a project doesn't give one.
+const SHOT_WIDTH = 1280;
+const SHOT_HEIGHT = 800;
+
+// A phone screenshot is much taller than wide; it gets a narrower frame on the card.
+const isPhoneShot = (width: number, height: number) => height > 1.4 * width;
+
 const ProjectCard: React.FC<{ project: Project; idx: number }> = ({ project, idx }) => {
+  const shotWidth = project.imageWidth ?? SHOT_WIDTH;
+  const shotHeight = project.imageHeight ?? SHOT_HEIGHT;
   const reveal = useReveal<HTMLElement>(Math.min(idx * 80, 240));
 
   return (
@@ -77,6 +86,14 @@ const ProjectCard: React.FC<{ project: Project; idx: number }> = ({ project, idx
             ))}
           </div>
           <div className="project-links">
+            {project.caseStudy && (
+              <Link href={project.caseStudy} className="project-link primary">
+                <span>Read the case study</span>
+                <span className="project-link-arrow" aria-hidden="true">
+                  →
+                </span>
+              </Link>
+            )}
             {project.link ? (
               <a href={project.link} target="_blank" rel="noreferrer" className="project-link">
                 <span>{project.linkText}</span>
@@ -95,33 +112,25 @@ const ProjectCard: React.FC<{ project: Project; idx: number }> = ({ project, idx
                 </span>
               </a>
             )}
-            {project.caseStudy && (
-              <Link href={project.caseStudy} className="project-link">
-                <span>Read the case study</span>
-                <span className="project-link-arrow" aria-hidden="true">
-                  →
-                </span>
-              </Link>
-            )}
           </div>
         </div>
       </div>
 
       {project.image && project.link && (
         <a
-          href={project.link}
-          target="_blank"
-          rel="noreferrer"
-          className="project-shot"
+          href={project.caseStudy ?? project.link}
+          {...(project.caseStudy ? {} : { target: "_blank", rel: "noreferrer" })}
+          className={`project-shot${isPhoneShot(shotWidth, shotHeight) ? " is-phone" : ""}`}
           tabIndex={-1}
         >
           <Image
             src={project.image}
             alt={project.imageAlt ?? ""}
-            width={1280}
-            height={800}
+            width={shotWidth}
+            height={shotHeight}
             sizes="(max-width: 900px) 90vw, 440px"
           />
+          {project.imageCaption && <span className="shot-caption">{project.imageCaption}</span>}
         </a>
       )}
     </article>

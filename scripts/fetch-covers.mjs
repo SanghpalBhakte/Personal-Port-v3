@@ -1,4 +1,4 @@
-// Builds /public/design/<id>.webp covers for the #gfx gallery.
+// Builds /public/design/<id>.webp covers for the #gfx gallery and the Archive.
 // For each item: use a local source in scripts/covers-src/<id>.(jpg|jpeg|png|webp) if present,
 // otherwise fetch the Behance gallery page, read og:image and download it.
 // Also prints "id: year" from the page when it can find one. Existing outputs are skipped.
@@ -11,7 +11,7 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const outDir = path.join(root, "public", "design");
 const srcDir = path.join(root, "scripts", "covers-src");
 
-// Keep in sync with visualWorks in lib/data.ts. `cover` is each gallery's og:image, copied from
+// Keep in sync with visualWorks and archiveDesign in lib/data.ts. `cover` is each gallery's og:image, copied from
 // the page in a browser; it's used when the page can't be read here (Behance serves scripts a
 // bot challenge). Years for lib/data.ts come from the "Published:" line on each page.
 const items = [
