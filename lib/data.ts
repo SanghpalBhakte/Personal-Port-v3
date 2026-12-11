@@ -11,7 +11,6 @@ export const siteConfig = {
   tagline: "I build tools for everyday college life.",
   bio: "I’m Sanghpal, a second-year AI & Data Science student at JNEC. I started Clarity Desk because my timetable was in a photo and deadlines were buried in WhatsApp.",
   nowStatus: "Currently building Clarity Desk and Sweep.",
-  nowBio: "I’m also learning more about AI-assisted development, workflow automation, web apps, and product design.",
   version: "1.1.0",
   contactEmail: "sanghapal2006@gmail.com",
   socials: [

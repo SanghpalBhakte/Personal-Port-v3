@@ -5,7 +5,7 @@ import { SelectedWork } from "@/components/SelectedWork";
 import { HowIWork } from "@/components/HowIWork";
 import { VisualWork } from "@/components/VisualWork";
 import { Toolbox } from "@/components/Toolbox";
-import { NowAndArchive } from "@/components/NowAndArchive";
+import { Archive } from "@/components/Archive";
 import { ContactSection } from "@/components/ContactSection";
 
 export default function Home() {
@@ -18,7 +18,7 @@ export default function Home() {
         <VisualWork />
         <HowIWork />
         <Toolbox />
-        <NowAndArchive />
+        <Archive />
       </main>
       <ContactSection />
     </>

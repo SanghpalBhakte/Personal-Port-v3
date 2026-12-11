@@ -70,7 +70,6 @@ h1,
 .section-heading h2,
 .project h3,
 footer h2,
-.now h2,
 .archive h2,
 .toolbox h2 {
   font-family: var(--font-display), var(--font-sans), sans-serif;
@@ -1203,8 +1202,7 @@ nav a::before,
   letter-spacing: 0.02em;
 }
 
-/* Now & Archive */
-.now,
+/* Archive */
 .archive {
   display: grid;
   grid-template-columns: 1fr 2fr;
@@ -1212,7 +1210,6 @@ nav a::before,
   padding: var(--space-section) 0;
 }
 
-.now h2,
 .archive h2 {
   margin: 0 0 24px;
   font-size: clamp(38px, 4.8vw, 65px);
@@ -1221,7 +1218,6 @@ nav a::before,
   letter-spacing: -0.06em;
 }
 
-.now div > p:not(.eyebrow),
 .archive div > p:not(.eyebrow) {
   max-width: 460px;
   margin: 0;
@@ -1958,15 +1954,13 @@ html.has-custom-cursor textarea {
     padding: var(--space-section) 0;
   }
 
-  .now,
   .archive {
     grid-template-columns: 1fr;
     gap: 24px;
     padding: var(--space-section) 0;
   }
 
-  .now h2,
-  .archive h2 {
+    .archive h2 {
     font-size: 42px;
   }
 
