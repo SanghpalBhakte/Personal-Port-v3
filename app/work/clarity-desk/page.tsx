@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Header } from "@/components/Header";
 import { ContactSection } from "@/components/ContactSection";
+import { ClipPlayer } from "@/components/ClipPlayer";
 import { clarityClassmateShot, clarityStepSize, clarityTodayShot, projects, siteConfig } from "@/lib/data";
 
 // Facts here come from the project data, the live app and the GitHub repo. Don't invent numbers or users.
@@ -173,18 +174,14 @@ export default function ClarityDeskCaseStudy() {
             <p className="case-note">Screens 2 to 4: the real app with sample data.</p>
             <figure className="case-video">
               {/* Click to play: no autoplay, no sound. The stills above tell the same story without it. */}
-              <video
-                controls
-                muted
-                playsInline
-                preload="none"
+              <ClipPlayer
+                src="/projects/clarity-desk/share-flow.mp4"
                 poster="/projects/clarity-desk/share-flow-poster.webp"
                 width={390}
                 height={844}
-                aria-label="20-second screen recording: Riya checks a scanned timetable and sends it to her class; Asha opens the link on her own phone, picks lab group C2 and saves"
-              >
-                <source src="/projects/clarity-desk/share-flow.mp4" type="video/mp4" />
-              </video>
+                label="20-second screen recording: Riya checks a scanned timetable and sends it to her class; Asha opens the link on her own phone, picks lab group C2 and saves"
+                playText="Play the 20-second clip"
+              />
               <figcaption>
                 The whole flow in 20 seconds. Real app, sample data; the labels were added for this video.
               </figcaption>
