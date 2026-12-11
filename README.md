@@ -68,6 +68,9 @@ portfolio/
 │   ├── email.ts                  # Resend email dispatcher with logging fallback
 │   └── rate-limit.ts             # Distributed rate limiter with memory fallback
 ├── public/
+│   ├── design/                   # Behance covers for Visual work and the Archive
+│   ├── projects/                 # Project screenshots (sample data only)
+│   │   └── clarity-desk/         # Case study screens and the share-flow clip
 │   └── favicon.svg               # Static SVG icon
 ├── types/
 │   └── index.ts                  # Shared TypeScript interfaces
@@ -77,6 +80,7 @@ portfolio/
 ├── .prettierrc                   # Prettier configuration
 ├── CHANGELOG.md                  # Release log
 ├── CONTRIBUTING.md               # Contribution workflow
+├── GLOSSARY.md                   # Words used for the site's sections
 ├── LICENSE                       # MIT License
 ├── middleware.ts                 # Security headers and CSP middleware
 ├── next.config.ts                # Next.js configuration

@@ -15,8 +15,8 @@ export default function Home() {
       <main id="top">
         <Hero />
         <SelectedWork />
-        <HowIWork />
         <VisualWork />
+        <HowIWork />
         <Toolbox />
         <NowAndArchive />
       </main>

@@ -11,7 +11,7 @@ export const Header: React.FC<{ basePath?: string }> = ({ basePath = "" }) => {
       </Link>
       <nav aria-label="Primary navigation">
         <Link href={`${basePath}#work`}>Work</Link>
-        <Link href={`${basePath}#notes`}>Notes</Link>
+        <Link href={`${basePath}#notes`}>How I work</Link>
         <Link href={`${basePath}#contact`}>Contact</Link>
       </nav>
       <span className="location">{siteConfig.location}</span>

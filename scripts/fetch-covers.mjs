@@ -1,4 +1,4 @@
-// Builds /public/design/<id>.webp covers for the #gfx gallery.
+// Builds /public/design/<id>.webp covers for the #gfx gallery and the Archive.
 // For each item: use a local source in scripts/covers-src/<id>.(jpg|jpeg|png|webp) if present,
 // otherwise fetch the Behance gallery page, read og:image and download it.
 // Also prints "id: year" from the page when it can find one. Existing outputs are skipped.
@@ -11,11 +11,12 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const outDir = path.join(root, "public", "design");
 const srcDir = path.join(root, "scripts", "covers-src");
 
-// Keep in sync with visualWorks in lib/data.ts. `cover` is each gallery's og:image, copied from
+// Keep in sync with visualWorks and archiveDesign in lib/data.ts. `cover` is each gallery's og:image, copied from
 // the page in a browser; it's used when the page can't be read here (Behance serves scripts a
 // bot challenge). Years for lib/data.ts come from the "Published:" line on each page.
+// `keepTop` (0–1) crops the bottom off a cover, e.g. contact names and phone numbers in a poster footer.
 const items = [
-  { id: "campus-work", url: "https://www.behance.net/gallery/257518891/Campus-Design-Work-IEEE-and-T-P-Cell-JNEC", cover: "https://mir-s3-cdn-cf.behance.net/project_modules/source/ccf8b2257518891.6adb8bb81e897.jpg" },
+  { id: "campus-work", url: "https://www.behance.net/gallery/257518891/Campus-Design-Work-IEEE-and-T-P-Cell-JNEC", cover: "https://mir-s3-cdn-cf.behance.net/project_modules/source/ccf8b2257518891.6adb8bb81e897.jpg", keepTop: 0.953 },
   { id: "esummit", url: "https://www.behance.net/gallery/252873023/E-Summit-JNEC-Social-Media-Graphic-Design-Showcase", cover: "https://mir-s3-cdn-cf.behance.net/projects/original/fd5efd252873023.Y3JvcCwzMzc1LDI2MzksMCw5Mjc.jpg" },
   { id: "valorant", url: "https://www.behance.net/gallery/119930005/Valorant-Thumbnails", cover: "https://mir-s3-cdn-cf.behance.net/project_modules/source/5d1fd9119930005.60a781bd2f895.jpg" },
   { id: "fortnite", url: "https://www.behance.net/gallery/110221073/Fortnite-Thumbnails", cover: "https://mir-s3-cdn-cf.behance.net/project_modules/source/e5f0de110221073.607d8c513c576.png" },
@@ -69,7 +70,7 @@ await mkdir(outDir, { recursive: true });
 const years = [];
 let failed = 0;
 
-for (const { id, url, cover } of items) {
+for (const { id, url, cover, keepTop } of items) {
   const out = path.join(outDir, `${id}.webp`);
   if (await exists(out)) {
     console.log(`skip  ${id} (exists)`);
@@ -79,6 +80,10 @@ for (const { id, url, cover } of items) {
     let buf = await localSource(id);
     let year = null;
     if (!buf) ({ buf, year } = await fetchCover(url, cover));
+    if (keepTop) {
+      const { width, height } = await sharp(buf).metadata();
+      buf = await sharp(buf).extract({ left: 0, top: 0, width, height: Math.round(height * keepTop) }).toBuffer();
+    }
     await sharp(buf)
       .resize({ width: 2000, height: 2000, fit: "inside", withoutEnlargement: true })
       .webp({ quality: 90 })

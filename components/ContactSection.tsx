@@ -125,6 +125,7 @@ export const ContactSection: React.FC = () => {
         <button
           type="button"
           className="form-toggle-btn"
+          aria-expanded={isFormOpen}
           onClick={() => {
             if (!isFormOpen) openedAt.current = Date.now();
             setIsFormOpen(!isFormOpen);

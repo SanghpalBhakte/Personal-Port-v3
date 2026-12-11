@@ -23,10 +23,10 @@ export const HowIWork: React.FC = () => {
     <section id="notes" className="notes section-rule" aria-labelledby="notes-title">
       <div className="section-heading">
         <div className="section-meta">
-          <p className="eyebrow">02 / How I work</p>
+          <p className="eyebrow">03 / How I work</p>
           <span className="section-subtext">How I approach projects</span>
         </div>
-        <h2 id="notes-title">What I care about.</h2>
+        <h2 id="notes-title">How I work.</h2>
       </div>
       <div className="notes-grid">
         <div ref={manifesto.ref} className={`manifesto-block ${manifesto.className}`} style={manifesto.style}>

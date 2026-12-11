@@ -14,6 +14,11 @@ export interface Project {
   /** Screenshot in /public/projects, captured from the live app. */
   image?: string;
   imageAlt?: string;
+  /** Pixel size of the screenshot. Defaults to 1280×800 (a desktop capture). */
+  imageWidth?: number;
+  imageHeight?: number;
+  /** Short visible note under the screenshot, e.g. "Sample data". */
+  imageCaption?: string;
   /** Internal case-study route, e.g. /work/scheme-setu */
   caseStudy?: string;
 }
@@ -32,8 +37,11 @@ export interface VisualWorkItem {
   image: string;
   /** Published year from Behance; "" until filled in. */
   year: string;
-  /** Spans two columns on desktop. */
-  featured?: boolean;
+  /** Pixel size of the local cover, so it can be shown whole. */
+  width: number;
+  height: number;
+  /** One line under the piece: what it is and what Sanghpal made. */
+  caption: string;
   category?: string;
   eyebrow?: string;
   description?: string;
@@ -43,6 +51,15 @@ export interface VisualWorkItem {
 export interface ToolGroup {
   category: string;
   items: string;
+}
+
+export interface ArchiveDesign {
+  id: string;
+  title: string;
+  url: string;
+  /** Local thumbnail in /public/design. */
+  image: string;
+  year: string;
 }
 
 export interface ArchiveLink {
