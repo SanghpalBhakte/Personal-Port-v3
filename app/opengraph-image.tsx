@@ -1,3 +1,5 @@
+import { readFile } from "node:fs/promises";
+import path from "node:path";
 import { ImageResponse } from "next/og";
 import { siteConfig } from "@/lib/data";
 
@@ -12,22 +14,32 @@ const muted = "#655a3f";
 const accent = "#a83d1a";
 const highlight = "#ffd54a";
 
+// The top of Clarity Desk's Today screen (sample data), cut from public/projects/clarity-desk/today.webp
+// as a PNG because the image renderer doesn't read WebP.
+const phoneSrc = path.join(process.cwd(), "public", "og", "clarity-today.png");
+
 export default async function OpengraphImage() {
   const words = siteConfig.tagline.split(" ");
+  const phone = `data:image/png;base64,${(await readFile(phoneSrc)).toString("base64")}`;
 
   return new ImageResponse(
-    (
+    <div
+      style={{
+        width: "100%",
+        height: "100%",
+        display: "flex",
+        background: paper,
+        color: ink,
+        padding: "72px",
+        fontFamily: "sans-serif",
+      }}
+    >
       <div
         style={{
-          width: "100%",
-          height: "100%",
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          background: paper,
-          color: ink,
-          padding: "72px",
-          fontFamily: "sans-serif",
+          flex: 1,
         }}
       >
         <div
@@ -41,25 +53,24 @@ export default async function OpengraphImage() {
           }}
         >
           <span>{siteConfig.name.toUpperCase()}</span>
-          <span>{siteConfig.location}</span>
         </div>
         <div style={{ display: "flex", flexDirection: "column", gap: 28 }}>
           <div
             style={{
               display: "flex",
               flexWrap: "wrap",
-              fontSize: 78,
+              fontSize: 68,
               fontWeight: 600,
-              letterSpacing: -3,
+              letterSpacing: -2.5,
               lineHeight: 1.08,
-              maxWidth: 1000,
+              maxWidth: 700,
             }}
           >
             {words.map((word, i) => (
               <span
                 key={i}
                 style={{
-                  marginRight: 20,
+                  marginRight: 18,
                   ...(word === "college"
                     ? {
                         padding: "0 6px",
@@ -80,7 +91,35 @@ export default async function OpengraphImage() {
           </div>
         </div>
       </div>
-    ),
+      {/* Taped phone screenshot, like the site's hero */}
+      <div style={{ display: "flex", alignItems: "center", marginLeft: 40 }}>
+        <div
+          style={{
+            display: "flex",
+            position: "relative",
+            padding: 6,
+            background: "#fff",
+            border: "1px solid rgba(43, 32, 19, 0.14)",
+            boxShadow: "0 10px 24px rgba(43, 32, 19, 0.16)",
+            transform: "rotate(2deg)",
+          }}
+        >
+          <img src={phone} width={280} height={377} alt="" />
+          <div
+            style={{
+              display: "flex",
+              position: "absolute",
+              top: -12,
+              left: 108,
+              width: 76,
+              height: 22,
+              background: "rgba(216, 201, 163, 0.9)",
+              transform: "rotate(-3deg)",
+            }}
+          />
+        </div>
+      </div>
+    </div>,
     { ...size }
   );
 }

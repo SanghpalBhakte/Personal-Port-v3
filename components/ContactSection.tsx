@@ -89,7 +89,7 @@ export const ContactSection: React.FC = () => {
   return (
     <footer id="contact">
       <div className="footer-top">
-        <p className="eyebrow">07 / Contact</p>
+        <p className="eyebrow">06 / Contact</p>
         <span className="footer-subtext">Where you can find me</span>
       </div>
 

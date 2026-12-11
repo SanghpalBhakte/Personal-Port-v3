@@ -52,12 +52,13 @@ portfolio/
 │   ├── robots.ts                 # Dynamic robots.txt
 │   └── sitemap.ts                # Dynamic sitemap generator
 ├── components/
+│   ├── Archive.tsx               # Older design work and earlier portfolio sites
+│   ├── ClipPlayer.tsx            # Click-to-play case study clip
 │   ├── ContactSection.tsx        # Footer, social links, copy email, note form
 │   ├── CustomCursor.tsx          # Interactive cursor dot and ring
 │   ├── Header.tsx                # Top navigation and wordmark
 │   ├── Hero.tsx                  # Hero section
 │   ├── HowIWork.tsx              # Work principles and manifesto
-│   ├── NowAndArchive.tsx         # Active builds and archive links
 │   ├── SelectedWork.tsx          # Project showcase
 │   ├── Toast.tsx                 # Toast notification system
 │   ├── Toolbox.tsx               # Tech stack grouping
@@ -69,6 +70,7 @@ portfolio/
 │   └── rate-limit.ts             # Distributed rate limiter with memory fallback
 ├── public/
 │   ├── design/                   # Behance covers for Visual work and the Archive
+│   ├── og/                       # Image used in the social share preview
 │   ├── projects/                 # Project screenshots (sample data only)
 │   │   └── clarity-desk/         # Case study screens and the share-flow clip
 │   └── favicon.svg               # Static SVG icon
