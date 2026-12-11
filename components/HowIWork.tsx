@@ -23,7 +23,7 @@ export const HowIWork: React.FC = () => {
     <section id="notes" className="notes section-rule" aria-labelledby="notes-title">
       <div className="section-heading">
         <div className="section-meta">
-          <p className="eyebrow">03 / Approach</p>
+          <p className="eyebrow">03 / How I work</p>
           <span className="section-subtext">How I approach projects</span>
         </div>
         <h2 id="notes-title">How I work.</h2>

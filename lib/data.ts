@@ -23,6 +23,23 @@ export const siteConfig = {
   ],
 };
 
+// Clarity Desk's Today screen with sample data. Shown in the hero and on the case study.
+export const clarityTodayShot = {
+  src: "/projects/clarity-desk/today.webp",
+  width: 780,
+  height: 1690,
+} as const;
+
+// The case study's step screens (scan review, send sheet, classmate) are all this size.
+export const clarityStepSize = { width: 780, height: 1688 } as const;
+
+// What a classmate sees after opening a timetable link. On the homepage card and the case study.
+export const clarityClassmateShot = {
+  src: "/projects/clarity-desk/classmate.webp",
+  alt: "A classmate’s phone after opening a shared timetable link: Your class timetable, shared by a classmate, filtered for lab group C2, with nothing saved until they press Save",
+  ...clarityStepSize,
+} as const;
+
 export const projects: Project[] = [
   {
     id: "clarity-desk",
@@ -36,10 +53,10 @@ export const projects: Project[] = [
     link: "https://claritydesk.web.app",
     linkText: "View live",
     repo: "https://github.com/SanghpalBhakte/Clarity-Desk",
-    image: "/projects/clarity-desk/classmate.webp",
-    imageAlt: "A classmate’s phone after opening a shared timetable link: Your class timetable, shared by a classmate, filtered for their lab group, with nothing saved until they press Save",
-    imageWidth: 780,
-    imageHeight: 1688,
+    image: clarityClassmateShot.src,
+    imageAlt: clarityClassmateShot.alt,
+    imageWidth: clarityClassmateShot.width,
+    imageHeight: clarityClassmateShot.height,
     imageCaption: "Sample data",
     caseStudy: "/work/clarity-desk",
   },
@@ -112,13 +129,6 @@ export const notes: NoteItem[] = [
   },
 ];
 
-// Clarity Desk's Today screen with sample data. Shown in the hero and on the case study.
-export const clarityTodayShot = {
-  src: "/projects/clarity-desk/today.webp",
-  width: 780,
-  height: 1690,
-} as const;
-
 // Covers live in /public/design and come from `npm run covers` (scripts/fetch-covers.mjs).
 // Years are the "Published" date on each Behance gallery. Captions only say what the cover shows.
 export const visualWorks: VisualWorkItem[] = [
@@ -128,7 +138,7 @@ export const visualWorks: VisualWorkItem[] = [
     url: "https://www.behance.net/gallery/257518891/Campus-Design-Work-IEEE-and-T-P-Cell-JNEC",
     image: "/design/campus-work.webp",
     width: 1195,
-    height: 1600,
+    height: 1525,
     year: "2026",
     caption: "IEEE Day orientation poster I designed for the JNEC IEEE Student Branch. The gallery also has my posters for the T&P Cell.",
   },

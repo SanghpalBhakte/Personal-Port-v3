@@ -3,7 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Header } from "@/components/Header";
 import { ContactSection } from "@/components/ContactSection";
-import { clarityTodayShot, projects, siteConfig } from "@/lib/data";
+import { clarityClassmateShot, clarityStepSize, clarityTodayShot, projects, siteConfig } from "@/lib/data";
 
 // Facts here come from the project data, the live app and the GitHub repo. Don't invent numbers or users.
 const project = projects.find((p) => p.id === "clarity-desk");
@@ -40,8 +40,8 @@ const steps = [
     caption: "3. They send it to the class. The link carries the timetable only: no name, no attendance.",
   },
   {
-    src: "/projects/clarity-desk/classmate.webp",
-    alt: "A classmate's phone showing Your class timetable, shared by a classmate, filtered for lab group C2, with nothing saved until Save",
+    src: clarityClassmateShot.src,
+    alt: clarityClassmateShot.alt,
     caption: "4. A classmate opens it, picks their lab group and checks the classes. Nothing is saved until they press Save.",
   },
 ];
@@ -56,7 +56,7 @@ const features = [
 
 const nextSteps = [
   "Add the study timer and analytics I left out of the first version.",
-  "Test the attendance photo reading on more colleges’ ERP screens.",
+  "Test the attendance photo reading on real ERP screens, from my college and others.",
 ];
 
 export default function ClarityDeskCaseStudy() {
@@ -143,8 +143,8 @@ export default function ClarityDeskCaseStudy() {
               then sends the class a link.
             </p>
             <p>
-              Labs are the catch: each lab group has its own lab sessions. So the link holds every group&rsquo;s
-              labs, and each classmate picks their own lab group and checks the classes before saving.
+              Labs are the catch: each lab group has its own lab sessions. Sent straight after the scan, the link
+              holds every group&rsquo;s labs (if it only has the sender&rsquo;s, the app says so), and each classmate picks their own lab group and checks the classes before saving.
             </p>
             <figure className="case-photo">
               <Image
@@ -154,19 +154,23 @@ export default function ClarityDeskCaseStudy() {
                 height={477}
                 sizes="(max-width: 900px) 90vw, 600px"
               />
-              <figcaption>1. The timetable as it arrives: a photo, with several lab groups in one cell.</figcaption>
+              <figcaption>
+                1. The timetable as it arrives: a photo, with several lab groups in one cell. (A test photo: faculty
+                initials only.)
+              </figcaption>
             </figure>
             {/* Step 1 is the photo above, so the list starts at 2 to match the printed numbers. */}
             <ol className="case-steps" start={2}>
               {steps.map((step) => (
                 <li key={step.src}>
                   <figure>
-                    <Image src={step.src} alt={step.alt} width={780} height={1688} sizes="(max-width: 560px) 70vw, 200px" />
+                    <Image src={step.src} alt={step.alt} width={clarityStepSize.width} height={clarityStepSize.height} sizes="(max-width: 560px) 70vw, 200px" />
                     <figcaption>{step.caption}</figcaption>
                   </figure>
                 </li>
               ))}
             </ol>
+            <p className="case-note">Screens 2 to 4: the real app with sample data.</p>
             <figure className="case-video">
               {/* Click to play: no autoplay, no sound. The stills above tell the same story without it. */}
               <video

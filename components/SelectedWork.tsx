@@ -116,23 +116,31 @@ const ProjectCard: React.FC<{ project: Project; idx: number }> = ({ project, idx
         </div>
       </div>
 
-      {project.image && project.link && (
-        <a
-          href={project.caseStudy ?? project.link}
-          {...(project.caseStudy ? {} : { target: "_blank", rel: "noreferrer" })}
-          className={`project-shot${isPhoneShot(shotWidth, shotHeight) ? " is-phone" : ""}`}
-          tabIndex={-1}
-        >
-          <Image
-            src={project.image}
-            alt={project.imageAlt ?? ""}
-            width={shotWidth}
-            height={shotHeight}
-            sizes="(max-width: 900px) 90vw, 440px"
-          />
-          {project.imageCaption && <span className="shot-caption">{project.imageCaption}</span>}
-        </a>
-      )}
+      {project.image && project.link && (() => {
+        const shotClass = `project-shot${isPhoneShot(shotWidth, shotHeight) ? " is-phone" : ""}`;
+        const shot = (
+          <>
+            <Image
+              src={project.image}
+              alt={project.imageAlt ?? ""}
+              width={shotWidth}
+              height={shotHeight}
+              sizes="(max-width: 900px) 90vw, 440px"
+            />
+            {project.imageCaption && <span className="shot-caption">{project.imageCaption}</span>}
+          </>
+        );
+        // A case study opens in place (client-side); a live app opens in a new tab.
+        return project.caseStudy ? (
+          <Link href={project.caseStudy} className={shotClass} tabIndex={-1}>
+            {shot}
+          </Link>
+        ) : (
+          <a href={project.link} target="_blank" rel="noreferrer" className={shotClass} tabIndex={-1}>
+            {shot}
+          </a>
+        );
+      })()}
     </article>
   );
 };
