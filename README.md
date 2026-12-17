@@ -16,7 +16,7 @@ This repository houses the full-stack web application for Sanghpal Bhakte's port
   - `GET / POST /api/stats`: Visitor counts and project reactions with Upstash Redis persistence (or ephemeral in-memory fallback).
   - `GET /api/projects`: Structured endpoint returning current project listings.
   - `GET /api/health`: Uptime and feature diagnostics.
-- **Edge Middleware**: Enforces security headers (Content Security Policy, HSTS, X-Frame-Options, X-Content-Type-Options, Referrer-Policy).
+- **Security headers** (set in `next.config.ts`): Content Security Policy, HSTS, X-Frame-Options, X-Content-Type-Options, Referrer-Policy.
 - **SEO Ready**: Automated dynamic `sitemap.ts`, `robots.ts`, and JSON-LD schema markup.
 
 ---
@@ -84,7 +84,6 @@ portfolio/
 ├── CONTRIBUTING.md               # Contribution workflow
 ├── GLOSSARY.md                   # Words used for the site's sections
 ├── LICENSE                       # MIT License
-├── middleware.ts                 # Security headers and CSP middleware
 ├── next.config.ts                # Next.js configuration
 ├── package.json                  # Dependencies and scripts
 ├── tsconfig.json                 # TypeScript compiler configuration
