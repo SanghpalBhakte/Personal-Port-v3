@@ -1,4 +1,4 @@
-import { Project, NoteItem, VisualWorkItem, ToolGroup, ArchiveLink, ArchiveDesign } from "@/types";
+import { Project, NoteItem, VisualWorkItem, ToolGroup, ArchiveDesign } from "@/types";
 
 export const siteConfig = {
   name: "Sanghpal Bhakte",
@@ -17,7 +17,6 @@ export const siteConfig = {
     { name: "GitHub", url: "https://github.com/SanghpalBhakte" },
     { name: "Behance", url: "https://www.behance.net/SonuGames" },
     { name: "LinkedIn", url: "https://www.linkedin.com/in/sanghpal-bhakte-054b91367/" },
-    { name: "WhatsApp", url: "https://wa.me/917219000357" },
     { name: "Email", url: "mailto:sanghapal2006@gmail.com" },
   ],
 };
@@ -193,15 +192,3 @@ export const toolGroups: ToolGroup[] = [
   },
 ];
 
-export const archives: ArchiveLink[] = [
-  {
-    title: "Portfolio / Vercel",
-    platform: "Vercel",
-    url: "https://sanghpalport.vercel.app/",
-  },
-  {
-    title: "Portfolio / Netlify",
-    platform: "Netlify",
-    url: "https://sanghpalportfolio.netlify.app/",
-  },
-];

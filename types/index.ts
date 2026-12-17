@@ -62,12 +62,6 @@ export interface ArchiveDesign {
   year: string;
 }
 
-export interface ArchiveLink {
-  title: string;
-  platform: string;
-  url: string;
-}
-
 export interface ContactPayload {
   name: string;
   email: string;
