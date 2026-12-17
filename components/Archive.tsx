@@ -2,7 +2,7 @@
 
 import React from "react";
 import Image from "next/image";
-import { archives, archiveDesign } from "@/lib/data";
+import { archiveDesign } from "@/lib/data";
 import { useReveal } from "@/lib/useReveal";
 
 export const Archive: React.FC = () => {
@@ -17,7 +17,7 @@ export const Archive: React.FC = () => {
     >
       <div className="section-meta">
         <p className="eyebrow">05 / Archive</p>
-        <span className="section-subtext">Older work, kept as links</span>
+        <span className="section-subtext">Older work</span>
       </div>
       <div>
         <h2 id="archive-title">
@@ -26,8 +26,8 @@ export const Archive: React.FC = () => {
           work.
         </h2>
         <p>
-          Gaming thumbnails I made in 2020 and 2021, and my earlier portfolio sites. I&rsquo;ve kept
-          them up so you can see how my work has changed.
+          Gaming thumbnails I made in 2020 and 2021. I&rsquo;ve kept them up so you can see how my
+          work has changed.
         </p>
         <ul className="archive-design" aria-label="Older design work on Behance">
           {archiveDesign.map((item) => (
@@ -49,16 +49,6 @@ export const Archive: React.FC = () => {
             </li>
           ))}
         </ul>
-        <div className="archive-links">
-          {archives.map((archive) => (
-            <a key={archive.url} href={archive.url} target="_blank" rel="noreferrer">
-              <span>{archive.title}</span>
-              <span className="archive-arrow" aria-hidden="true">
-                ↗
-              </span>
-            </a>
-          ))}
-        </div>
       </div>
     </section>
   );
