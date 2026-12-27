@@ -2,7 +2,7 @@
 
 [Visit my portfolio](https://sanghpal-portfolio.vercel.app)
 
-I started out making graphics for streamers. This is where I keep my design work alongside the apps I build and notes on how they came together.
+I started out making graphics for streamers. This is where I share my design work, the apps I’ve worked on and notes on how they came together.
 
 The site uses Next.js and TypeScript. One small detail to look for on desktop is how the cursor changes. The effect respects reduced motion preferences.
 
